@@ -88,27 +88,3 @@ In this lab the **QEMU serial console stands in for `sol activate`** — same re
 
 ---
 
-## STAR stories (fill Action/Result in YOUR words, <2 min)
-
-**Story 5 — Dead boot, recovered over SoL (Bias for Action).** A headless server wouldn't boot and had no OS network. I connected over the serial console (SoL), saw GRUB failing with "kernel not found," booted a rescue path, restored the kernel/bootloader, and verified a clean boot — never needing physical or network access to the OS.
-
-**Story 6 — Boot hung in emergency mode (Ownership).** A server dropped to emergency mode after a change. Over SoL I saw it timing out on a missing device from `/etc/fstab`; I remounted root read-write, removed the bad entry (and added `nofail` as the real fix), and it booted clean — then made `nofail` the standard so one missing disk can't hang a boot again.
-
-## Anki cards (your words)
-- Boot sequence: POST → BIOS → GRUB → kernel → initramfs → systemd → targets
-- What SoL (serial-over-LAN) is and why it's "out-of-band"
-- GRUB "file not found / you need to load the kernel first" → cause + fix
-- systemd emergency mode from fstab; role of `nofail`; `journalctl -xb`
-- `ipmitool` chassis power / sol activate / bootdev pxe / sel / sdr
-- BMC = independent of OS and main power
-
-## Feynman self-check
-1. A server is dead and off the network — how do you even see what's wrong?
-2. GRUB error vs emergency mode — which boot stage is each, and how do you tell?
-3. Why does `nofail` in fstab matter?
-
-## Teardown
-```bash
-sudo pkill -9 qemu 2>/dev/null
-# optional: rm server.qcow2 base.qcow2   (reclaim ~1.5 GB)
-```
